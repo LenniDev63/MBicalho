@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Personal Trainer App Design System
+   Sports-oriented, modern, clean design
+   Primary: Brand Purple (#8503b5) | Neutral: Slate Gray
+*/
+
+@layer base {
+  :root {
+    /* Core brand colors - Emerald Green */
+    --background: 0 0% 98%;
+    --foreground: 215 25% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 17%;
+
+    /* Primary - Brand Orange (#dc704c) */
+    --primary: 15 67% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Gray */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 25% 27%;
+
+    /* Muted */
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Soft orange */
+    --accent: 15 67% 95%;
+    --accent-foreground: 15 67% 25%;
+
+    /* Destructive - Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 20% 91%;
+    --input: 214 20% 91%;
+    --ring: 15 67% 58%;
+
+    --radius: 0.75rem;
+
+    /* Chart colors */
+    --chart-1: 15 67% 58%;
+    --chart-2: 15 50% 50%;
+    --chart-3: 15 40% 60%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 38 92% 50%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 15 67% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 15 67% 95%;
+    --sidebar-accent-foreground: 15 67% 25%;
+    --sidebar-border: 214 20% 91%;
+    --sidebar-ring: 15 67% 58%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 15 67% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 15 40% 20%;
+    --accent-foreground: 15 67% 65%;
+
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 15 67% 55%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 15 67% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 15 40% 20%;
+    --sidebar-accent-foreground: 15 67% 65%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 15 67% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+@layer components {
+  .card-fitness {
+    @apply bg-card rounded-2xl shadow-sm border border-border/50 p-4;
+  }
+
+  .btn-fitness {
+    @apply bg-primary text-primary-foreground rounded-xl font-semibold py-3 px-6 transition-all active:scale-[0.98];
+  }
+
+  .input-fitness {
+    @apply w-full bg-secondary border-0 rounded-xl py-3 px-4 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all;
+  }
+
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card border-t border-border safe-bottom z-50;
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center py-2 px-3 text-muted-foreground transition-colors;
+  }
+
+  .bottom-nav-item.active {
+    @apply text-primary;
+  }
+
+  .badge-muscle {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent text-accent-foreground;
+  }
+
+  .avatar-ring {
+    @apply ring-2 ring-primary/20 ring-offset-2 ring-offset-background;
+  }
+}
